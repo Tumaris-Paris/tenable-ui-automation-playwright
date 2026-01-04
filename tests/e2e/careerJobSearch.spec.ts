@@ -24,4 +24,31 @@ test.describe('Career Search Function', () => {
 
     })
 
+        test('Should filter jobs by category, country, and location', async ({
+        homePage,
+        careersPage,  
+        careersSearchPage, 
+        page, 
+    }) =>{
+        await expect(page).toHaveURL('https://www.tenable.com/');
+        await homePage.companyTab.click(); 
+        await homePage.careersLink.waitFor({ state: 'visible' });
+        await homePage.careersLink.click(); 
+        await expect(page).toHaveURL('https://www.tenable.com/careers');
+        await careersPage.searchJobsButton.click(); 
+        await expect(page).toHaveURL('https://www.tenable.com/careers/search');
+        await careersSearchPage.categoryFilter.waitFor({ state: 'visible' });
+        await careersSearchPage.categoryFilter.click();
+        await careersSearchPage.engineeringOption.waitFor({ state: 'visible' });
+        await careersSearchPage.engineeringOption.click();
+        await careersSearchPage.countryFilter.click();
+        await careersSearchPage.usOption.waitFor({ state: 'visible' });
+        await careersSearchPage.usOption.click();
+        await careersSearchPage.locationFilter.click();
+        await careersSearchPage.headquartersOption.waitFor({ state: 'visible' });
+        await careersSearchPage.headquartersOption.click();
+        await expect(careersSearchPage.jobResults).toBeVisible();
+    })
+    
+
 })
